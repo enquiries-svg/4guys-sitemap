@@ -109,11 +109,28 @@ await browser.close();
   return [...allIds];
 }
 
+// Keep each car's original lastmod from the previous sitemap, so only newly listed
+// cars get today's date and Google can tell which listings are new.
+function readExistingLastmods() {
+  const dates = {};
+  try {
+    const old = fs.readFileSync(OUTPUT_FILE, 'utf8');
+    const re = /<loc>[^<]*[?&]id=(\d+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g;
+    let m;
+    while ((m = re.exec(old)) !== null) dates[m[1]] = m[2];
+  } catch (e) {
+    // No previous sitemap yet: every car gets today's date.
+  }
+  return dates;
+}
+
 function buildSitemapXml(ids) {
-  const lastmod = nowIso();
+  const today = nowIso();
+  const previous = readExistingLastmods();
   const urlEntries = ids
   .map((id) => {
     const loc = `${DETAIL_BASE}?id=${id}`;
+    const lastmod = previous[id] || today;
     return ` <url>\n <loc>${loc}</loc>\n <lastmod>${lastmod}</lastmod>\n </url>`;
   })
   .join('\n');
