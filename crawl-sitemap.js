@@ -148,7 +148,19 @@ return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitema
    process.exit(1);
  }
 
- const xml = buildSitemapXml(ids);
+ // The listing crawl sometimes misses pages. If this run found far fewer cars than
+ // the last sitemap had, keep the previous cars too (with their original dates) so a
+ // partial crawl doesn't drop them or later re-date them as new. A normal run cleans up sold cars.
+ const previousIds = Object.keys(readExistingLastmods());
+ let finalIds = ids;
+ if (previousIds.length && ids.length < previousIds.length * 0.9) {
+   const seen = new Set(ids.map(String));
+   const carried = previousIds.filter((id) => !seen.has(id));
+   finalIds = ids.concat(carried);
+   console.warn(`Only found ${ids.length} of the ${previousIds.length} cars in the last sitemap; keeping ${carried.length} previous cars this run.`);
+ }
+
+ const xml = buildSitemapXml(finalIds);
   fs.writeFileSync(OUTPUT_FILE, xml);
-  console.log(`Wrote ${OUTPUT_FILE} with ${ids.length} URLs.`);
+  console.log(`Wrote ${OUTPUT_FILE} with ${finalIds.length} URLs.`);
 })();
