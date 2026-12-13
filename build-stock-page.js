@@ -84,7 +84,15 @@ function row(v) {
 
 function build(data) {
   const cars = data.vehicles.filter((v) => v && v.id && v.price);
-  const featured = [...cars].sort((a, b) => Number(b.id) - Number(a.id)).slice(0, FEATURED_COUNT);
+  // Newest cars that already have a real photo. When AutoPlay has no photo yet, the
+  // feed's image URL reuses the vehicle's own id (image.ashx?id=<vehicle id>) and shows
+  // an "Image coming soon" tile, so those are left out of the photo row (they are
+  // still listed below with everything else).
+  const hasPhoto = (v) => {
+    const m = String(v.image || '').match(/[?&]id=(\d+)/);
+    return Boolean(m) && m[1] !== String(v.id);
+  };
+  const featured = cars.filter(hasPhoto).sort((a, b) => Number(b.id) - Number(a.id)).slice(0, FEATURED_COUNT);
 
   const byMake = new Map();
   for (const v of cars) {
