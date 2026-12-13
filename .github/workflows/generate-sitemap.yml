@@ -118,15 +118,28 @@ jobs:
         continue-on-error: true
         run: node submit-indexnow.js
 
+      # The "all stock" page (stock/index.html, served at
+      # https://sitemap.4guys.co.nz/stock/): a plain page with a normal link to every
+      # vehicle, so Google can reach all of them, not just the 24 the /vehicles page
+      # shows before its script-only "Next" button. Built from vehicles.json, so it
+      # runs after the search index step; refuses to write if vehicles.json looks
+      # partial. Also adds the page to sitemap.xml. Runs after IndexNow on purpose, so
+      # IndexNow (keyed to www.4guys.co.nz) never sees this sitemap.4guys.co.nz address.
+      # continue-on-error + explicit failure check below, same pattern as other steps.
+      - name: Generate stock page (all vehicles)
+        id: stock_page
+        continue-on-error: true
+        run: node build-stock-page.js
+
       - name: Commit and push generated files if they changed
         run: |
           git config user.name "4guys-sitemap-bot"
           git config user.email "actions@github.com"
-          git add sitemap.xml remarketing-feed.csv meta-vehicle-feed.csv tiktok-vehicle-feed.csv indexnow-snapshot.json vehicles.json
+          git add sitemap.xml remarketing-feed.csv meta-vehicle-feed.csv tiktok-vehicle-feed.csv indexnow-snapshot.json vehicles.json stock/index.html
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Update sitemap.xml, remarketing-feed.csv, meta-vehicle-feed.csv, tiktok-vehicle-feed.csv, vehicles.json and indexnow-snapshot.json ($(date -u +%Y-%m-%d))"
+            git commit -m "Update sitemap.xml, remarketing-feed.csv, meta-vehicle-feed.csv, tiktok-vehicle-feed.csv, vehicles.json, stock page and indexnow-snapshot.json ($(date -u +%Y-%m-%d))"
             git push
           fi
 
@@ -164,4 +177,10 @@ jobs:
         if: steps.indexnow.outcome == 'failure'
         run: |
           echo "IndexNow submission failed - sitemap and remarketing feed were still refreshed above, but new/changed pages weren't pinged this run."
+          exit 1
+
+      - name: Fail run if the stock page failed
+        if: steps.stock_page.outcome == 'failure'
+        run: |
+          echo "Stock page generation failed - other feeds were still refreshed above, but stock/index.html is showing the previous day's stock."
           exit 1
