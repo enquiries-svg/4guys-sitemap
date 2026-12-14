@@ -288,7 +288,7 @@ async function main() {
         const make = row ? row.make : h.make;
         const model = row ? row.model : (h.model || title.replace(/^(19|20)\d\d\s+/, '').slice(make.length).trim().split(/\s+/)[0] || '');
         out.push({
-          id, stock: vdp.stockNo || String((row && row.vehicle_id) || ''), url: row ? row.URL : `${SITE}/vehicle-details?id=${id}`,
+          id, stock: vdp.stockNo || String((row && row.vehicle_id) || ''), url: `${SITE}/vehicle-details/?id=${id}`, // same format as sitemap.xml and the page's canonical (with the slash)
           title, make, model, year: +(row ? row.year : h.year),
           price: Math.round(Number(String(row ? row.price : h.price).replace(/[^0-9.]/g, ''))),
           km: (row ? +row['mileage.value'] : +h.km.replace(/[^0-9]/g, '')) || 0,
