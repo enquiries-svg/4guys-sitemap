@@ -893,10 +893,6 @@
  <lastmod>2026-12-06</lastmod>
  </url>
  <url>
- <loc>https://www.4guys.co.nz/vehicle-details/?id=4100762</loc>
- <lastmod>2026-12-06</lastmod>
- </url>
- <url>
  <loc>https://www.4guys.co.nz/vehicle-details/?id=4100904</loc>
  <lastmod>2026-12-06</lastmod>
  </url>
@@ -1052,8 +1048,12 @@
  <loc>https://www.4guys.co.nz/vehicle-details/?id=4126958</loc>
  <lastmod>2026-12-23</lastmod>
  </url>
+ <url>
+ <loc>https://www.4guys.co.nz/vehicle-details/?id=4127245</loc>
+ <lastmod>2026-12-24</lastmod>
+ </url>
 <url>
 <loc>https://sitemap.4guys.co.nz/stock/</loc>
-<lastmod>2026-12-23</lastmod>
+<lastmod>2026-12-24</lastmod>
 </url>
 </urlset>
