@@ -649,10 +649,6 @@
  <lastmod>2026-12-27</lastmod>
  </url>
  <url>
- <loc>https://www.4guys.co.nz/vehicle-details/?id=4001143</loc>
- <lastmod>2026-12-27</lastmod>
- </url>
- <url>
  <loc>https://www.4guys.co.nz/vehicle-details/?id=4003837</loc>
  <lastmod>2026-12-27</lastmod>
  </url>
@@ -841,10 +837,6 @@
  <lastmod>2026-12-06</lastmod>
  </url>
  <url>
- <loc>https://www.4guys.co.nz/vehicle-details/?id=4091164</loc>
- <lastmod>2026-12-06</lastmod>
- </url>
- <url>
  <loc>https://www.4guys.co.nz/vehicle-details/?id=4091165</loc>
  <lastmod>2026-12-06</lastmod>
  </url>
@@ -906,10 +898,6 @@
  </url>
  <url>
  <loc>https://www.4guys.co.nz/vehicle-details/?id=4103492</loc>
- <lastmod>2026-12-09</lastmod>
- </url>
- <url>
- <loc>https://www.4guys.co.nz/vehicle-details/?id=4103493</loc>
  <lastmod>2026-12-09</lastmod>
  </url>
  <url>
@@ -1052,8 +1040,16 @@
  <loc>https://www.4guys.co.nz/vehicle-details/?id=4127245</loc>
  <lastmod>2026-12-24</lastmod>
  </url>
+ <url>
+ <loc>https://www.4guys.co.nz/vehicle-details/?id=4127775</loc>
+ <lastmod>2026-12-29</lastmod>
+ </url>
+ <url>
+ <loc>https://www.4guys.co.nz/vehicle-details/?id=4127776</loc>
+ <lastmod>2026-12-29</lastmod>
+ </url>
 <url>
 <loc>https://sitemap.4guys.co.nz/stock/</loc>
-<lastmod>2026-12-28</lastmod>
+<lastmod>2026-12-29</lastmod>
 </url>
 </urlset>
